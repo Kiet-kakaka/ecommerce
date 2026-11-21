@@ -16,7 +16,7 @@
       '<div class="field"><label for="dn-id">Email hoặc số điện thoại</label><input class="input" id="dn-id" name="id" autocomplete="username" required><span class="err"></span></div>' +
       '<div class="field"><div class="label-row"><label for="dn-mk">Mật khẩu</label><a class="label-link" href="#quen-mat-khau" data-sang-quen>Quên mật khẩu?</a></div><div class="pw"><input class="input" id="dn-mk" name="mk" type="password" autocomplete="current-password" required><button type="button" data-hien-mk>Hiện</button></div><span class="err"></span></div>' +
       '<p class="err small" data-loi></p><button class="btn btn--primary btn--block" type="submit">Đăng nhập</button>' +
-      '</form><p class="auth__switch">Chưa có tài khoản? <a href="#dang-ky">Tạo tài khoản mới</a></p></section>' +
+      '</form><p class="auth__switch">Chưa có tài khoản? <a href="#dang-ky">Tạo tài khoản mới</a></p><p class="auth__switch"><a class="btn btn--sm" href="../admin/login.html">Quản trị</a></p></section>' +
       // ---- Quên mật khẩu: 3 bước trên cùng một màn hình, không rời trang
       '<section class="card" data-view="quen-mk" hidden aria-labelledby="h-qm"><a class="auth__back" href="#dang-nhap">← Quay lại đăng nhập</a><h2 id="h-qm">Đặt lại mật khẩu</h2>' +
       '<ol class="steps steps--auth" data-qm-buoc><li class="is-current"><span>Tài khoản</span></li><li><span>Mã OTP</span></li><li><span>Mật khẩu mới</span></li></ol>' +
