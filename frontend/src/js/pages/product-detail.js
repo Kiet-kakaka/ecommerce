@@ -154,7 +154,9 @@
   if (combo) lq = sp.thanhPhanDayDu.flatMap((t) => t.cacLua);
   else lq = d.combo.filter((c) => c.thanhPhanDayDu.some((t) => t.cacLua.some((x) => x.ma === sp.ma))).concat(d.sanPham.filter((s) => s.ma !== sp.ma && s.danhMuc === sp.danhMuc && s.conHang)).concat(d.sanPham.filter((s) => s.ma !== sp.ma && s.danhMuc !== sp.danhMuc && (s.mucTieu || []).some((m) => (sp.mucTieu || []).includes(m))));
   const daCo = new Set(); lq = lq.filter((s) => !daCo.has(s.ma) && daCo.add(s.ma)).slice(0, 8);
-  $('[data-lien-quan]').innerHTML = lq.map((s) => NG.ui.the(s, d)).join('');
+  // combo: chỉ hiện đúng các món trong combo, xếp đủ 1 hàng (5 món → 5 cột); sản phẩm lẻ: bù cho đủ hàng 4 cột
+  if (combo && lq.length <= 5) { $('[data-lien-quan]').classList.add('rail--' + lq.length); $('[data-lien-quan]').innerHTML = lq.map((s) => NG.ui.the(s, d)).join(''); }
+  else $('[data-lien-quan]').innerHTML = NG.ui.duHang(lq, d.sanPham.filter((s) => s.ma !== sp.ma && !s.an && s.conHang && s.noiBat).concat(d.sanPham.filter((s) => s.ma !== sp.ma && !s.an && s.conHang))).map((s) => NG.ui.the(s, d)).join('');
 
   // tương tác mua
   const sl = $('[data-so-luong]');

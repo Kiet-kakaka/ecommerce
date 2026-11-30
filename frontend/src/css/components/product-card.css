@@ -65,3 +65,5 @@
   .pcard__price .price { font-size: 1rem; }
   .pcard__fav { width: 34px; height: 34px; }
 }
+/* rail có đúng 5 thẻ (món trong combo): 1 hàng 5 cột trên máy tính */
+@media (min-width: 1024px) { .rail.rail--5 { grid-template-columns: repeat(5, 1fr); } }

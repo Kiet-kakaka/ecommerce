@@ -60,7 +60,9 @@
 
   /* ---------- sản phẩm mới ---------- */
   const moi = ban.filter((s) => s.moi).sort((a, b) => String(b.ngayLenKe || '').localeCompare(String(a.ngayLenKe || '')));
-  if (moi.length) { $('[data-moi]').innerHTML = moi.slice(0, 8).map((s) => NG.ui.the(s, d)).join(''); $('[data-khoi-moi]').hidden = false; }
+  // 7 sản phẩm mới → bù thêm sản phẩm lên kệ gần nhất (còn hàng) cho đủ 2 hàng × 4 cột
+  const ganNhat = ban.filter((s) => !s.moi && s.conHang).sort((a, b) => String(b.ngayLenKe || '').localeCompare(String(a.ngayLenKe || '')) || (b.noiBat - a.noiBat));
+  if (moi.length) { $('[data-moi]').innerHTML = NG.ui.duHang(moi.slice(0, 8), ganNhat).map((s) => NG.ui.the(s, d)).join(''); $('[data-khoi-moi]').hidden = false; }
 
   /* ---------- số sản phẩm mỗi danh mục ---------- */
   $$('[data-dem-dm]').forEach((x) => { const id = x.dataset.demDm; const n = id === 'combo' ? d.combo.filter((c) => !c.an).length : ban.filter((s) => s.danhMuc === id).length; x.textContent = n + ' sản phẩm'; });
@@ -75,7 +77,7 @@
     let ds;
     if (tab === 'ban-chay') ds = ban.filter((s) => s.noiBat).concat(ban.filter((s) => !s.noiBat && s.conHang));
     else ds = ban.filter((s) => (s.mucTieu || []).includes(tab)).sort((a, b) => (b.conHang - a.conHang) || (b.noiBat - a.noiBat));
-    luoi.innerHTML = ds.slice(0, 8).map((s) => NG.ui.the(s, d)).join('');
+    luoi.innerHTML = NG.ui.duHang(ds.slice(0, 8), ban.filter((s) => s.conHang && s.noiBat).concat(ban.filter((s) => s.conHang))).map((s) => NG.ui.the(s, d)).join('');
     xemHet.href = tab === 'ban-chay' ? 'products.html' : 'products.html?muctieu=' + tab;
   };
   $('[data-tab-sp]').addEventListener('click', (e) => {

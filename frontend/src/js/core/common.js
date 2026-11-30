@@ -733,6 +733,12 @@
         r.readAsDataURL(file);
       });
     },
+    // Lưới sản phẩm luôn đầy hàng (máy tính 4 cột): thiếu thì bù thêm từ danh sách dự phòng, không trùng mã
+    duHang(ds, duPhong, boi = 4) {
+      const kq = ds.slice(); const co = new Set(kq.map((s) => s.ma));
+      for (const s of duPhong || []) { if (kq.length % boi === 0) break; if (!co.has(s.ma)) { co.add(s.ma); kq.push(s); } }
+      return kq.length % boi === 0 || kq.length < boi ? kq : kq.slice(0, kq.length - (kq.length % boi));
+    },
     trangThaiDon(d) { return '<span class="badge badge--' + TT_MAU[d.trangThai] + '">' + esc(TT[d.trangThai]) + '</span>'; }
   };
 
