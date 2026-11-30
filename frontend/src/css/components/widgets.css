@@ -108,3 +108,22 @@
 .sticky-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 550; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid var(--ng-forest); box-shadow: 0 -6px 20px rgba(0, 0, 0, .08); }
 .sticky-bar .btn { flex: 1; }
 @media (min-width: 1024px) { .sticky-bar { display: none !important; } .has-sticky-bar .chat-fab { bottom: 18px; } }
+
+/* Ghi chú tài khoản demo (đăng nhập khách, đăng nhập quản trị, trang chủ) */
+.demo-note { margin-top: 16px; padding: 14px 16px; border: 1.5px dashed var(--ng-forest); border-radius: 14px; background: #f4f9ea; text-align: left; }
+.demo-note__title { margin: 0 0 8px; font-weight: 800; color: var(--ng-forest); font-size: var(--ng-fs-sm); }
+.demo-note dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 10px; font-size: var(--ng-fs-sm); }
+.demo-note dt { color: var(--ng-muted); }
+.demo-note dd { margin: 0; }
+.demo-note code { font-family: inherit; font-weight: 700; color: var(--ng-forest); user-select: all; }
+.demo-note .btn { margin-bottom: 6px; }
+.demo-note--float { position: fixed; left: 16px; bottom: 18px; z-index: 600; width: 270px; margin: 0; border-style: solid; box-shadow: var(--ng-shadow-pop); }
+.demo-note--float.is-thu { width: auto; padding: 8px 44px 8px 14px; }
+.demo-note--float.is-thu .demo-note__title { margin: 0; }
+.demo-note__sub { margin: 6px 0 4px; font-size: var(--ng-fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--ng-muted); }
+.demo-note--float dl { margin-bottom: 6px; }
+.demo-note__btns { display: flex; gap: 8px; margin-top: 8px; }
+.demo-note__btns .btn { flex: 1; margin: 0; }
+.demo-note__x { position: absolute; top: 6px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--ng-forest); font-size: 20px; line-height: 1; cursor: pointer; }
+.demo-note__x:hover { background: rgba(0, 0, 0, .06); }
+@media (max-width: 599px) { .demo-note--float { left: 10px; bottom: 80px; width: calc(100% - 20px); max-width: 300px; } }

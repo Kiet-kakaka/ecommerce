@@ -32,6 +32,7 @@ Kịch bản demo gợi ý (≈5 phút): Trang chủ → TDEE nhanh → “Thêm
 
 ## Trang quản trị (sitemap 4.2)
 Mở `admin.html` ở gốc `frontend/` (hoặc `src/pages/admin/login.html`). Đăng nhập: `admin@nutrigreen.vn` / `Admin@2026`.
+Nút **Quản trị** nằm ở góc phải thanh trên cùng của mọi trang khách (kể cả trang chủ). Tài khoản demo khách và quản trị được ghi ngay trên giao diện: thẻ “Tài khoản demo” ở góc trái dưới trang chủ, và khung ghi chú kèm nút “Điền sẵn” ở cả hai trang đăng nhập.
 Quản trị và cửa hàng dùng chung dữ liệu trong trình duyệt, nên mở 2 thẻ cạnh nhau để trình bày: khách đặt đơn → quản trị thấy ngay; quản trị đổi giá, nhập kho, trả lời → cửa hàng đổi theo.
 
 | Trang | Nội dung | Sitemap 4.2 |

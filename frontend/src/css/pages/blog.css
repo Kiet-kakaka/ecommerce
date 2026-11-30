@@ -16,3 +16,5 @@
 .try a { display: block; padding: 8px 0; font-weight: 700; border-bottom: 1px dashed var(--ng-line-strong); }
 .try a:last-child { border-bottom: 0; }
 .share { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--ng-line); }
+.post__src { margin-top: 20px; padding: 12px 14px; border-left: 3px solid var(--ng-lime); background: #f4f9ea; border-radius: 0 10px 10px 0; font-size: var(--ng-fs-sm); }
+.post__src a { font-weight: 700; }

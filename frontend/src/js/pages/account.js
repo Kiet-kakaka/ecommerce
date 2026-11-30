@@ -16,7 +16,10 @@
       '<div class="field"><label for="dn-id">Email hoặc số điện thoại</label><input class="input" id="dn-id" name="id" autocomplete="username" required><span class="err"></span></div>' +
       '<div class="field"><div class="label-row"><label for="dn-mk">Mật khẩu</label><a class="label-link" href="#quen-mat-khau" data-sang-quen>Quên mật khẩu?</a></div><div class="pw"><input class="input" id="dn-mk" name="mk" type="password" autocomplete="current-password" required><button type="button" data-hien-mk>Hiện</button></div><span class="err"></span></div>' +
       '<p class="err small" data-loi></p><button class="btn btn--primary btn--block" type="submit">Đăng nhập</button>' +
-      '</form><p class="auth__switch">Chưa có tài khoản? <a href="#dang-ky">Tạo tài khoản mới</a></p><p class="auth__switch"><a class="btn btn--sm" href="../admin/login.html">Quản trị</a></p></section>' +
+      '</form><p class="auth__switch">Chưa có tài khoản? <a href="#dang-ky">Tạo tài khoản mới</a></p>' +
+      // ---- ghi chú tài khoản demo để người chấm đăng nhập ngay (README cũng ghi)
+      '<div class="demo-note"><p class="demo-note__title">Tài khoản demo khách hàng</p><dl><dt>Email</dt><dd><code>' + esc(NG.demo.TAI_KHOAN.email) + '</code></dd><dt>Mật khẩu</dt><dd><code>' + esc(NG.demo.TAI_KHOAN.matKhau) + '</code></dd></dl>' +
+      '<button class="btn btn--sm" type="button" data-dien-demo>Điền sẵn tài khoản demo</button><p class="xs muted mb-0">Quản trị: <a href="../admin/login.html">trang đăng nhập quản trị</a></p></div></section>' +
       // ---- Quên mật khẩu: 3 bước trên cùng một màn hình, không rời trang
       '<section class="card" data-view="quen-mk" hidden aria-labelledby="h-qm"><a class="auth__back" href="#dang-nhap">← Quay lại đăng nhập</a><h2 id="h-qm">Đặt lại mật khẩu</h2>' +
       '<ol class="steps steps--auth" data-qm-buoc><li class="is-current"><span>Tài khoản</span></li><li><span>Mã OTP</span></li><li><span>Mật khẩu mới</span></li></ol>' +
@@ -49,6 +52,7 @@
     window.addEventListener('hashchange', chuyen); chuyen();
     const loi = (form, k, m) => { const fl = form[k].closest('.field'); fl.classList.toggle('is-invalid', !!m); fl.querySelector('.err').textContent = m || ''; return !m; };
     vung.addEventListener('click', (e) => { const b = e.target.closest('[data-hien-mk]'); if (b) { const i = b.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'password' ? 'Hiện' : 'Ẩn'; } });
+    $('[data-dien-demo]', vung).addEventListener('click', () => { $('#dn-id').value = NG.demo.TAI_KHOAN.email; $('#dn-mk').value = NG.demo.TAI_KHOAN.matKhau; $('#dn-mk').focus(); });
     $('[data-dn]').addEventListener('submit', async (e) => {
       e.preventDefault(); const f = e.target; let ok = loi(f, 'id', f.id.value.trim() ? '' : 'Vui lòng nhập email hoặc SĐT.'); ok = loi(f, 'mk', f.mk.value ? '' : 'Vui lòng nhập mật khẩu.') && ok; if (!ok) return;
       try { await NG.taiKhoan.dangNhap(f.id.value, f.mk.value); NG.track('dang_nhap', {}); NG.ui.toast('Đăng nhập thành công'); setTimeout(() => { if (tiep) location.href = tiep; else location.replace('account.html'); }, 400); }

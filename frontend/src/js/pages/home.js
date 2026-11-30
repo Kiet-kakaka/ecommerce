@@ -105,3 +105,13 @@
     box.hidden = false;
   });
 })();
+
+/* Thẻ "Tài khoản demo" góc trái dưới trang chủ: thu gọn/mở lại, nhớ lựa chọn trong phiên */
+(function () {
+  'use strict';
+  const the = document.querySelector('[data-demo-note]'); if (!the) return;
+  const nut = the.querySelector('[data-demo-thu]'); const than = the.querySelector('[data-demo-than]');
+  const dat = (mo) => { than.hidden = !mo; nut.textContent = mo ? '−' : '+'; nut.setAttribute('aria-expanded', mo); nut.setAttribute('aria-label', mo ? 'Thu gọn' : 'Mở rộng'); the.classList.toggle('is-thu', !mo); };
+  dat(sessionStorage.getItem('ng.demoThu') !== '1');
+  nut.addEventListener('click', () => { const mo = than.hidden; sessionStorage.setItem('ng.demoThu', mo ? '0' : '1'); dat(mo); });
+})();

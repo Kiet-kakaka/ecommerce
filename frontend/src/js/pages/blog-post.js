@@ -21,6 +21,7 @@
   // nội dung bài viết lấy từ mock-data/blog.json do nhóm soạn (không phải dữ liệu người dùng nhập)
   vung.innerHTML = '<div class="post"><article><header class="post__head"><p class="eyebrow">' + esc(bai.chuDe) + '</p><h1>' + esc(bai.tieuDe) + '</h1><div class="post__meta"><span>NutriGreen</span><span>' + NG.ngay(bai.ngay) + '</span><span>' + bai.phutDoc + ' phút đọc</span></div></header>' +
     '<div class="post__cover"><img src="' + anh(bai.anh) + '" alt="" width="640" height="640"></div><p class="lead strong">' + esc(bai.tomTat) + '</p><div class="prose">' + bai.noiDung + '</div>' +
+    (bai.nguon ? '<p class="post__src">Bài viết được đăng lần đầu trên <a href="' + esc(bai.nguon.url) + '" target="_blank" rel="noopener">' + esc(bai.nguon.ten) + ' ↗</a></p>' : '') +
     '<div class="share"><span class="small strong">Chia sẻ:</span><a class="btn btn--sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(utm('facebook')) + '">Facebook</a><a class="btn btn--sm" target="_blank" rel="noopener" href="https://zalo.me/share?url=' + encodeURIComponent(utm('zalo')) + '">Zalo</a><button class="btn btn--sm" type="button" data-copy="' + esc(utm('copy')) + '">Sao chép link</button></div>' +
     '<p class="xs muted mt-2">Bài viết mang tính tham khảo, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.</p></article>' +
     '<aside class="post__side"><div class="try"><h2>Đọc xong, thử ngay</h2>' + lk + '<a href="tdee.html" data-lk>Tính TDEE &amp; nhận combo →</a></div></aside></div>' +

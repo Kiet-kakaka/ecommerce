@@ -146,3 +146,10 @@
 .qty--sm { align-self: flex-start; }
 .qty--sm button { width: 30px; height: 30px; font-size: 16px; }
 .qty--sm span { min-width: 28px; text-align: center; font-weight: 700; font-size: var(--ng-fs-sm); color: var(--ng-forest); }
+
+/* Nút vào trang quản trị – góc phải thanh trên cùng, hiện ở mọi trang (kể cả trang chủ, cả điện thoại) */
+.admin-btn { display: inline-flex; align-items: center; gap: 5px; flex: none; margin-left: auto; padding: 3px 12px; border-radius: 999px; background: var(--ng-lime); color: var(--ng-forest); font-size: var(--ng-fs-xs); font-weight: 800; white-space: nowrap; transition: background-color .2s, color .2s; }
+.admin-btn svg { width: 14px; height: 14px; flex: none; }
+.admin-btn:hover, .admin-btn:focus-visible { background: #fff; color: var(--ng-forest); }
+.topbar__link + .admin-btn { margin-left: 0; }
+.topbar.has-ticker .admin-btn { order: 3; }
