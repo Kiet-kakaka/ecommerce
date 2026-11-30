@@ -39,5 +39,5 @@
    lưới tự thêm cột khi màn hình rộng thay vì cố định 4 cột trong khung 1200px */
 body[data-page="products"] .page-main > .container { max-width: none; }
 @media (min-width: 1024px) {
-  body[data-page="products"] .shop__main .grid-4 { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  body[data-page="products"] .shop__main .grid-4 { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 }
