@@ -18,6 +18,7 @@
       le.map((s) => '<tr><td><a href="' + NG.url('chiTiet', { ma: s.ma }) + '"><img src="' + NG.anh(s.anh, true) + '" alt="">' + esc(s.ten) + '</a></td><td class="num">' + so(s.kp.kcal) + '</td><td class="num">' + so(s.kp.protein, 1) + 'g</td><td class="num">' + so(s.kp.duong, 1) + 'g</td><td class="num strong">' + tien(s.gia) + '</td></tr>').join('') + '</tbody></table></div>' : '';
     $('[data-ds]').innerHTML = ds.length ? ds.map((s) => NG.ui.the(s, d)).join('')
       : '<div class="empty" style="grid-column:1/-1">' + NG.IC.tim.replace('<svg', '<svg width="64" height="64"') + '<h3>' + (yt ? 'Chưa có sản phẩm yêu thích' : 'Bạn chưa xem sản phẩm nào') + '</h3><p>' + (yt ? 'Bấm biểu tượng ♡ trên sản phẩm để lưu lại và so sánh sau.' : 'Các sản phẩm bạn xem sẽ hiện ở đây để quay lại nhanh.') + '</p><a class="btn btn--primary" href="products.html">Khám phá sản phẩm</a></div>';
+    if (ds.length) NG.ui.lapHang($('[data-ds]'), (rong) => NG.ui.oGoiY(rong, { nhan: 'Khám phá thêm', tieuDe: 'Tìm thêm món hợp với bạn', moTa: 'Lọc theo kcal, protein, đường trên từng khẩu phần, hoặc chọn nhanh combo theo calo.', nut: [['Xem tất cả sản phẩm', 'products.html'], ['Combo theo calo', 'products.html?danhmuc=combo']], anhKey: 'hat-mix-5-loai' }));
   }
   document.addEventListener('click', async (e) => {
     if (e.target.closest('[data-xoa-het]')) { NG.daXem.xoa(); ve(); }

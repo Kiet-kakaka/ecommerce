@@ -22,6 +22,8 @@ R=[
 ("NG-BAN-06","thanh-protein-hat","Thanh protein hạt","banh-an-kieng",["tang-co"],"Hộp 8 thanh × 40g",320,179000,410,25,18,42,9,7,40,"1 thanh (40g)",6,27,False,True),
 ("NG-GL-04","mi-gao-lut-rau-cu","Mì gạo lứt rau củ","gao-lut",["giam-can"],"Bộ 2 gói × 500g",1000,105000,355,7.5,2,78,4,1.5,80,"1 bữa (80g khô)",12,45,False,True),
 ("NG-GL-05","gao-lut-huyet-rong","Gạo lứt đỏ huyết rồng","gao-lut",["giam-can","tang-co"],"Túi 2kg",2000,129000,355,7.8,2.5,76,3.5,0.7,60,"1 chén cơm (60g gạo)",12,58,False,True),
+# ---- sản phẩm mới thứ 8 (lên kệ 25/11/2026)
+("NG-HAT-06","hat-bi-xanh-rang-moc","Hạt bí xanh rang mộc","hat-granola",["tang-co"],"Hũ 250g",250,139000,580,30,47,15,6,1.4,30,"2 muỗng canh (30g)",6,50,False,True),
 ]
 TXT={
 "hat-mix-5-loai":dict(moTaNgan="Hạnh nhân, điều, óc chó, hạt bí xanh và nam việt quất sấy, rang mộc không muối.",thanhPhan="Hạnh nhân (30%), hạt điều (25%), óc chó (20%), hạt bí xanh (15%), nam việt quất sấy (10%).",xuatXu="Hạnh nhân, óc chó nhập khẩu Mỹ; điều Bình Phước (nay thuộc Đồng Nai); đóng gói tại TP.HCM.",huongDan="Ăn trực tiếp như bữa phụ, rắc lên sữa chua, salad hoặc granola.",nguon="USDA FoodData Central – nhóm Nuts, mixed nuts, dry roasted (đối chiếu theo tỷ lệ phối trộn)."),
@@ -44,6 +46,7 @@ TXT={
 "thanh-protein-hat":dict(moTaNgan="Thanh protein từ whey và hạt, 10g protein mỗi thanh, ngọt nhẹ từ chà là.",thanhPhan="Whey protein (22%), hạnh nhân (18%), chà là (18%), yến mạch (15%), hạt điều, cacao, hạt chia.",xuatXu="Whey nhập khẩu New Zealand; sản xuất và đóng gói tại TP.HCM.",huongDan="Ăn sau tập 30 phút hoặc thay bữa phụ.",nguon="Tính theo công thức, đối chiếu USDA FoodData Central cho từng nguyên liệu."),
 "mi-gao-lut-rau-cu":dict(moTaNgan="Mì gạo lứt trộn bột rau bina, cà rốt, củ dền – 3 màu tự nhiên, không phẩm màu.",thanhPhan="Gạo lứt (90%), bột rau bina, bột cà rốt, bột củ dền, muối.",xuatXu="Gạo lứt Đồng Tháp; sản xuất tại Đồng Tháp, đóng gói tại TP.HCM.",huongDan="Trụng 4–5 phút trong nước sôi. 80g khô ≈ 1 tô mì.",nguon="USDA FoodData Central – Noodles, brown rice, dry (đối chiếu)."),
 "gao-lut-huyet-rong":dict(moTaNgan="Gạo lứt đỏ huyết rồng Long An, hạt dài, dẻo nhẹ, giữ nguyên lớp cám.",thanhPhan="100% gạo lứt huyết rồng.",xuatXu="Long An (nay thuộc Tây Ninh); đóng gói tại TP.HCM.",huongDan="Ngâm 2 giờ, nấu tỉ lệ 1 gạo : 1,8 nước. 60g gạo ≈ 1 chén cơm.",nguon="USDA FoodData Central – Rice, brown, long-grain, raw (đối chiếu)."),
+"hat-bi-xanh-rang-moc":dict(moTaNgan="Nhân hạt bí xanh tách vỏ, rang mộc ở nhiệt độ thấp, không muối, không dầu – 30g protein trên 100g.",thanhPhan="100% nhân hạt bí xanh.",xuatXu="Nhân hạt bí xanh nhập khẩu; rang và đóng gói tại TP.HCM.",huongDan="Ăn trực tiếp như bữa phụ, rắc lên salad, sữa chua, yến mạch hoặc granola.",nguon="Tính theo hệ số Atwater, đối chiếu USDA FoodData Central – Seeds, pumpkin and squash seed kernels, roasted, without salt added."),
 }
 BAOQUAN={"hat-granola":"Nơi khô ráo, thoáng mát, tránh nắng. Sau khi mở, đậy kín nắp/túi zip kèm gói hút ẩm, dùng trong 30 ngày.","banh-an-kieng":"Nơi khô ráo, dưới 30°C. Sau khi mở, cho vào hộp kín, dùng trong 14 ngày.","gao-lut":"Nơi khô ráo, tránh ẩm. Gói đã mở cần kẹp kín."}
 import datetime
@@ -52,7 +55,7 @@ def lo(i,thang):
     m=nsx.month+thang; y=nsx.year+(m-1)//12; m=(m-1)%12+1
     hsd=datetime.date(y,m,min(nsx.day,28))
     return {"ma":"L%s-%02d"%(nsx.strftime('%y%m%d'),i+1),"nsx":nsx.isoformat(),"hsd":hsd.isoformat()}
-MOI={"NG-HAT-04","NG-HAT-05","NG-GRA-03","NG-BAN-05","NG-BAN-06","NG-GL-04","NG-GL-05"}
+MOI={"NG-HAT-04","NG-HAT-05","NG-GRA-03","NG-BAN-05","NG-BAN-06","NG-GL-04","NG-GL-05","NG-HAT-06"}
 sp=[]
 for i,r in enumerate(R):
     (ma,slug,ten,dm,mt,qc,kl,gia,kcal,P,F,C,xo,du,kp,kpm,hsd,ton,nb,mh)=r

@@ -56,7 +56,7 @@ frontend/
 │   ├── fonts/                 Be Vietnam Pro tự lưu trữ (OFL)
 │   └── images/{logo,products}/ ảnh WebP nền trong, bản 640px và -sm 320px; og-cover.jpg
 ├── mock-data/
-│   ├── products.json          20 sản phẩm + 3 combo (giá, macro/100g, khẩu phần, lô, tồn, dị ứng, số công bố, ảnh phụ)
+│   ├── products.json          21 sản phẩm + 3 combo (giá, macro/100g, khẩu phần, lô, tồn, dị ứng, số công bố, ảnh phụ)
 │   ├── config.json            phí giao, freeship 299k, thanh toán, mã giảm giá, NutriCoins, đổi trả, TDEE
 │   ├── categories.json        danh mục, mục tiêu, khoảng kcal
 │   ├── provinces.json         34 tỉnh/thành sau sắp xếp 2025 + vùng tính phí GHTK

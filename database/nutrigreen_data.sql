@@ -16,7 +16,7 @@ INSERT INTO category (category_id, slug, name, description, is_hidden) VALUES
 (3, 'gao-lut', 'Gạo lứt', 'Bún, phở, nui gạo lứt', 0),
 (4, 'combo', 'Combo theo calo', 'Gói 7 ngày theo mức 1.200 / 1.500 / 1.800 kcal', 0);
 
--- item: 23 dòng
+-- item: 24 dòng
 INSERT INTO item (item_id, item_code, item_type, category_id, name, slug, price, short_description, image_url, is_illustration, is_featured, is_hidden, created_at) VALUES
 (1, 'NG-HAT-01', 'Sản phẩm', 1, 'Hạt mix 5 loại', 'hat-mix-5-loai', 169000, 'Hạnh nhân, điều, óc chó, hạt bí xanh và nam việt quất sấy, rang mộc không muối.', 'images/products/hat-mix-5-loai.webp', 0, 1, 0, '2026-09-15 09:23:00'),
 (2, 'NG-HAT-02', 'Sản phẩm', 1, 'Hạnh nhân rang mộc', 'hanh-nhan-rang-moc', 155000, 'Hạnh nhân Mỹ nguyên hạt, rang mộc ở nhiệt độ thấp, không muối, không dầu.', 'images/products/hanh-nhan-rang-moc.webp', 1, 0, 0, '2026-09-15 09:23:00'),
@@ -40,9 +40,10 @@ INSERT INTO item (item_id, item_code, item_type, category_id, name, slug, price,
 (20, 'NG-GL-05', 'Sản phẩm', 3, 'Gạo lứt đỏ huyết rồng', 'gao-lut-huyet-rong', 129000, 'Gạo lứt đỏ huyết rồng Long An, hạt dài, dẻo nhẹ, giữ nguyên lớp cám.', 'images/products/gao-lut-huyet-rong.webp', 1, 0, 0, '2026-10-20 09:23:00'),
 (21, 'NG-CB-1200', 'Combo', 4, 'Combo Giảm cân 1.200', 'combo-giam-can-1200', 308000, 'Bữa sáng granola ít đường, bữa phụ bánh hạt và 1 bộ bún/phở/nui gạo lứt cho bữa chính, đủ dùng 7 ngày.', 'images/products/combo-1200.webp', 0, 1, 0, '2026-09-15 09:23:00'),
 (22, 'NG-CB-1500', 'Combo', 4, 'Combo Cân bằng 1.500', 'combo-can-bang-1500', 353000, 'Granola ít đường, hạt mix 5 loại và 1 bộ bún/phở/nui gạo lứt, cân bằng tinh bột – chất béo tốt cho 7 ngày.', 'images/products/combo-1500.webp', 0, 1, 0, '2026-09-15 09:23:00'),
-(23, 'NG-CB-1800', 'Combo', 4, 'Combo Tăng cơ 1.800', 'combo-tang-co-1800', 465000, '2 túi granola ít đường, hạt mix 5 loại và 1 bộ bún/phở/nui gạo lứt, nhiều năng lượng cho ngày tập.', 'images/products/combo-1800.webp', 0, 1, 0, '2026-09-15 09:23:00');
+(23, 'NG-CB-1800', 'Combo', 4, 'Combo Tăng cơ 1.800', 'combo-tang-co-1800', 465000, '2 túi granola ít đường, hạt mix 5 loại và 1 bộ bún/phở/nui gạo lứt, nhiều năng lượng cho ngày tập.', 'images/products/combo-1800.webp', 0, 1, 0, '2026-09-15 09:23:00'),
+(24, 'NG-HAT-06', 'Sản phẩm', 1, 'Hạt bí xanh rang mộc', 'hat-bi-xanh-rang-moc', 139000, 'Nhân hạt bí xanh tách vỏ, rang mộc ở nhiệt độ thấp, không muối, không dầu – 30g protein trên 100g.', 'images/products/hat-bi-xanh-rang-moc.webp', 1, 0, 0, '2026-11-25 09:00:00');
 
--- product: 20 dòng
+-- product: 21 dòng
 INSERT INTO product (product_id, package_spec, net_weight_g, ingredients, origin, shelf_life, storage_guide, usage_guide, allergen_note, food_safety_cert) VALUES
 (1, 'Hũ 250g', 250, 'Hạnh nhân (30%), hạt điều (25%), óc chó (20%), hạt bí xanh (15%), nam việt quất sấy (10%).', 'Hạnh nhân, óc chó nhập khẩu Mỹ; điều Bình Phước (nay thuộc Đồng Nai); đóng gói tại TP.HCM.', '6 tháng kể từ ngày sản xuất', 'Nơi khô ráo, thoáng mát, tránh nắng. Sau khi mở, đậy kín nắp/túi zip kèm gói hút ẩm, dùng trong 30 ngày.', 'Ăn trực tiếp như bữa phụ, rắc lên sữa chua, salad hoặc granola.', 'Có chứa hạt cây (hạnh nhân, hạt điều, óc chó). Sản xuất tại cơ sở có chế biến đậu phộng, vừng, sữa.', 'TCB-NG-001/2026/NG'),
 (2, 'Hũ 250g', 250, '100% hạnh nhân.', 'Hạnh nhân nhập khẩu Mỹ; rang và đóng gói tại TP.HCM.', '6 tháng kể từ ngày sản xuất', 'Nơi khô ráo, thoáng mát, tránh nắng. Sau khi mở, đậy kín nắp/túi zip kèm gói hút ẩm, dùng trong 30 ngày.', 'Ăn trực tiếp, xay làm sữa hạt hoặc rắc lên yến mạch.', 'Có chứa hạt cây (hạnh nhân, hạt điều, óc chó). Sản xuất tại cơ sở có chế biến đậu phộng, vừng, sữa.', 'TCB-NG-002/2026/NG'),
@@ -63,9 +64,10 @@ INSERT INTO product (product_id, package_spec, net_weight_g, ingredients, origin
 (17, 'Túi 200g', 200, 'Gạo lứt (88%), mè đen (8%), muối hồng, dầu gạo.', 'Gạo lứt Đồng Tháp; sản xuất và đóng gói tại TP.HCM.', '9 tháng kể từ ngày sản xuất', 'Nơi khô ráo, dưới 30°C. Sau khi mở, cho vào hộp kín, dùng trong 14 ngày.', 'Ăn trực tiếp hoặc phết bơ đậu phộng, bơ, phô mai ít béo.', 'Có chứa hạt cây (hạnh nhân, hạt điều, óc chó). Sản xuất tại cơ sở có chế biến đậu phộng, vừng, sữa.', 'TCB-NG-017/2026/NG'),
 (18, 'Hộp 8 thanh × 40g', 320, 'Whey protein (22%), hạnh nhân (18%), chà là (18%), yến mạch (15%), hạt điều, cacao, hạt chia.', 'Whey nhập khẩu New Zealand; sản xuất và đóng gói tại TP.HCM.', '6 tháng kể từ ngày sản xuất', 'Nơi khô ráo, dưới 30°C. Sau khi mở, cho vào hộp kín, dùng trong 14 ngày.', 'Ăn sau tập 30 phút hoặc thay bữa phụ.', 'Có chứa hạt cây (hạnh nhân, hạt điều, óc chó). Sản xuất tại cơ sở có chế biến đậu phộng, vừng, sữa.', 'TCB-NG-018/2026/NG'),
 (19, 'Bộ 2 gói × 500g', 1000, 'Gạo lứt (90%), bột rau bina, bột cà rốt, bột củ dền, muối.', 'Gạo lứt Đồng Tháp; sản xuất tại Đồng Tháp, đóng gói tại TP.HCM.', '12 tháng kể từ ngày sản xuất', 'Nơi khô ráo, tránh ẩm. Gói đã mở cần kẹp kín.', 'Trụng 4–5 phút trong nước sôi. 80g khô ≈ 1 tô mì.', 'Sản xuất tại cơ sở có chế biến hạt cây, đậu phộng.', 'TCB-NG-019/2026/NG'),
-(20, 'Túi 2kg', 2000, '100% gạo lứt huyết rồng.', 'Long An (nay thuộc Tây Ninh); đóng gói tại TP.HCM.', '12 tháng kể từ ngày sản xuất', 'Nơi khô ráo, tránh ẩm. Gói đã mở cần kẹp kín.', 'Ngâm 2 giờ, nấu tỉ lệ 1 gạo : 1,8 nước. 60g gạo ≈ 1 chén cơm.', 'Sản xuất tại cơ sở có chế biến hạt cây, đậu phộng.', 'TCB-NG-020/2026/NG');
+(20, 'Túi 2kg', 2000, '100% gạo lứt huyết rồng.', 'Long An (nay thuộc Tây Ninh); đóng gói tại TP.HCM.', '12 tháng kể từ ngày sản xuất', 'Nơi khô ráo, tránh ẩm. Gói đã mở cần kẹp kín.', 'Ngâm 2 giờ, nấu tỉ lệ 1 gạo : 1,8 nước. 60g gạo ≈ 1 chén cơm.', 'Sản xuất tại cơ sở có chế biến hạt cây, đậu phộng.', 'TCB-NG-020/2026/NG'),
+(24, 'Hũ 250g', 250, '100% nhân hạt bí xanh.', 'Nhân hạt bí xanh nhập khẩu; rang và đóng gói tại TP.HCM.', '6 tháng kể từ ngày sản xuất', 'Nơi khô ráo, thoáng mát, tránh nắng. Sau khi mở, đậy kín nắp/túi zip kèm gói hút ẩm, dùng trong 30 ngày.', 'Ăn trực tiếp như bữa phụ, rắc lên salad, sữa chua, yến mạch hoặc granola.', 'Sản xuất tại cơ sở có chế biến hạt cây (hạnh nhân, hạt điều, óc chó), đậu phộng, vừng.', 'TCB-NG-024/2026/NG');
 
--- nutrition_fact: 20 dòng
+-- nutrition_fact: 21 dòng
 INSERT INTO nutrition_fact (product_id, kcal_100g, protein_g, fat_g, carb_g, fiber_g, sugar_g, serving_size_g, serving_desc, data_source) VALUES
 (1, 612, 19, 51.5, 22, 8, 4.5, 30, '1 nắm vừa (30g)', 'USDA FoodData Central – nhóm Nuts, mixed nuts, dry roasted (đối chiếu theo tỷ lệ phối trộn).'),
 (2, 600, 21, 50.5, 21, 11, 4.9, 30, 'khoảng 23 hạt (30g)', 'USDA FoodData Central – Nuts, almonds, dry roasted, without salt added.'),
@@ -86,7 +88,8 @@ INSERT INTO nutrition_fact (product_id, kcal_100g, protein_g, fat_g, carb_g, fib
 (17, 395, 8.5, 6, 80, 4.5, 0.8, 20, '2 miếng (20g)', 'Tính theo công thức, đối chiếu USDA FoodData Central – Rice cakes, brown rice.'),
 (18, 410, 25, 18, 42, 9, 7, 40, '1 thanh (40g)', 'Tính theo công thức, đối chiếu USDA FoodData Central cho từng nguyên liệu.'),
 (19, 355, 7.5, 2, 78, 4, 1.5, 80, '1 bữa (80g khô)', 'USDA FoodData Central – Noodles, brown rice, dry (đối chiếu).'),
-(20, 355, 7.8, 2.5, 76, 3.5, 0.7, 60, '1 chén cơm (60g gạo)', 'USDA FoodData Central – Rice, brown, long-grain, raw (đối chiếu).');
+(20, 355, 7.8, 2.5, 76, 3.5, 0.7, 60, '1 chén cơm (60g gạo)', 'USDA FoodData Central – Rice, brown, long-grain, raw (đối chiếu).'),
+(24, 580, 30, 47, 15, 6, 1.4, 30, '2 muỗng canh (30g)', 'Tính theo hệ số Atwater, đối chiếu USDA FoodData Central – Seeds, pumpkin and squash seed kernels, roasted, without salt added.');
 
 -- combo: 3 dòng
 INSERT INTO combo (combo_id, target_kcal, duration_days, label, suitable_for, web_only) VALUES
@@ -119,7 +122,7 @@ INSERT INTO goal (goal_id, slug, name, description, kcal_adjust, protein_per_kg,
 (3, 'tang-co', 'Tăng cơ', 'Nhiều protein, chất béo tốt', 300, 1.8, 23),
 (4, 'an-sang-nhanh', 'Ăn sáng nhanh', 'Sẵn sàng trong 3 phút', NULL, NULL, NULL);
 
--- item_goal: 31 dòng
+-- item_goal: 32 dòng
 INSERT INTO item_goal (item_id, goal_id) VALUES
 (1, 3),
 (2, 3),
@@ -151,7 +154,8 @@ INSERT INTO item_goal (item_id, goal_id) VALUES
 (20, 3),
 (21, 1),
 (22, 2),
-(23, 3);
+(23, 3),
+(24, 3);
 
 -- item_image: 80 dòng
 INSERT INTO item_image (image_id, item_id, image_type, image_url) VALUES
@@ -421,7 +425,7 @@ INSERT INTO customer_voucher (customer_voucher_id, code, customer_id, reward_id,
 (11, 'NC94861', 46, 1, '2026-12-13', '2026-11-13 05:09:00'),
 (12, 'NC25622', 5, 1, '2026-12-14', '2026-11-14 08:22:00');
 
--- batch: 41 dòng
+-- batch: 42 dòng
 INSERT INTO batch (batch_id, batch_code, product_id, mfg_date, exp_date, received_date, import_qty, remaining_qty, received_by) VALUES
 (1, 'L260814-01', 1, '2026-08-14', '2027-02-12', '2026-08-16', 24, 0, 2),
 (2, 'L260920-01', 1, '2026-09-20', '2027-03-20', '2026-09-22', 73, 23, 2),
@@ -463,7 +467,8 @@ INSERT INTO batch (batch_id, batch_code, product_id, mfg_date, exp_date, receive
 (38, 'L261024-18', 18, '2026-10-24', '2027-04-24', '2026-10-26', 35, 27, 2),
 (39, 'L261026-19', 19, '2026-10-26', '2027-10-26', '2026-10-28', 28, 23, 2),
 (40, 'L261105-19', 19, '2026-11-05', '2027-11-03', '2026-11-09', 22, 22, 2),
-(41, 'L261028-20', 20, '2026-10-28', '2027-10-28', '2026-10-30', 59, 58, 2);
+(41, 'L261028-20', 20, '2026-10-28', '2027-10-28', '2026-10-30', 59, 58, 2),
+(42, 'L261030-21', 24, '2026-10-30', '2027-04-28', '2026-11-25', 50, 50, 2);
 
 -- stock_adjustment: 4 dòng
 INSERT INTO stock_adjustment (adjustment_id, batch_id, old_qty, new_qty, reason, staff_id, created_at) VALUES

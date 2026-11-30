@@ -35,7 +35,7 @@
     if (kq.mucTieu === 'tang-co') ds = d.sanPham.filter((s) => s.conHang).sort((a, b) => b.dinhDuong.tren100g.protein - a.dinhDuong.tren100g.protein);
     else if (kq.mucTieu === 'giam-can') ds = d.sanPham.filter((s) => s.conHang && s.dinhDuong.tren100g.duong <= d.cauHinh.nguongLoc.itDuong).sort((a, b) => a.kp.kcal - b.kp.kcal);
     else ds = d.sanPham.filter((s) => s.conHang && (s.mucTieu || []).includes('an-sang-nhanh'));
-    return ds.slice(0, 4);
+    return NG.ui.duHang(ds.slice(0, 4), d.sanPham.filter((s) => s.conHang && !s.an)); // luôn đủ 4 món
   }
 
   function ve(kq) {
@@ -61,10 +61,11 @@
       '<div class="fill"><p class="small mb-0"><strong>Combo lo ' + pct + '%</strong> mục tiêu ' + so(kq.mucTieuKcal) + ' kcal; còn khoảng <strong>' + so(conLai) + ' kcal</strong> từ rau, trái cây và đạm tươi (thịt, cá, trứng, đậu).</p>' +
       '<div class="fill__bar mt-1"><span class="c" style="width:' + pct + '%">Combo ≈' + so(combo.kcalNgay) + '</span><span class="r" style="width:' + (100 - pct) + '%">' + (100 - pct > 18 ? 'Bữa tươi ≈' + so(conLai) : '') + '</span></div></div>' +
       '<div class="alt-combos"><span class="xs muted">Combo khác:</span>' + d.combo.filter((c) => c.ma !== combo.ma).map((c) => '<a class="chip" href="' + NG.url('chiTiet', { ma: c.ma, nguon: 'tdee' }) + '">' + esc(c.ten) + '</a>').join('') + '</div></div>' +
-      '<h3 class="h-sm mt-3">' + (kq.mucTieu === 'tang-co' ? 'Bổ sung protein' : kq.mucTieu === 'giam-can' ? 'Bữa phụ ít đường, ít kcal' : 'Bữa sáng nhanh') + '</h3><div class="grid grid-4">' + bs.map((s) => NG.ui.the(s, d)).join('') + '</div>' +
+      '<h3 class="h-sm mt-3">' + (kq.mucTieu === 'tang-co' ? 'Bổ sung protein' : kq.mucTieu === 'giam-can' ? 'Bữa phụ ít đường, ít kcal' : 'Bữa sáng nhanh') + '</h3><div class="grid grid-4" data-bo-sung>' + bs.map((s) => NG.ui.the(s, d)).join('') + '</div>' +
       (u ? '<div class="save-box"><span>✓ Đã lưu vào hồ sơ của <strong>' + esc(u.hoTen) + '</strong>. Trang sản phẩm sẽ hiện % mục tiêu của bạn.</span><a class="btn btn--sm" href="account.html#tdee">Xem lịch sử</a></div>'
         : '<div class="save-box"><span>Đăng nhập để lưu lịch sử TDEE và theo dõi thay đổi cân nặng.</span><a class="btn btn--sm btn--primary" href="account.html?tiep=tdee.html">Đăng nhập / Đăng ký</a></div>') +
       '</div></div>';
+    NG.ui.lapHang($('[data-bo-sung]', out), (rong) => NG.ui.oGoiY(rong, { nhan: 'Gợi ý', tieuDe: 'Xem thêm món hợp mục tiêu', moTa: 'Lọc sản phẩm theo kcal, protein và đường trên mỗi khẩu phần.', nut: [['Xem sản phẩm', 'products.html']], anhKey: 'hat-mix-5-loai' }));
     NG.track('xem_combo_goi_y', { combo: combo.ma, vitri: 'tdee' });
     if (innerWidth < 1024) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

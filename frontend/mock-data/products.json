@@ -1308,6 +1308,53 @@
     }
    ],
    "ngayLenKe": "2026-10-20"
+  },
+  {
+   "ma": "NG-HAT-06",
+   "slug": "hat-bi-xanh-rang-moc",
+   "loai": "san-pham",
+   "ten": "Hạt bí xanh rang mộc",
+   "danhMuc": "hat-granola",
+   "mucTieu": [
+    "tang-co"
+   ],
+   "quyCach": "Hũ 250g",
+   "khoiLuong": 250,
+   "gia": 139000,
+   "anh": "hat-bi-xanh-rang-moc",
+   "anhMinhHoa": true,
+   "moTaNgan": "Nhân hạt bí xanh tách vỏ, rang mộc ở nhiệt độ thấp, không muối, không dầu – 30g protein trên 100g.",
+   "thanhPhan": "100% nhân hạt bí xanh.",
+   "xuatXu": "Nhân hạt bí xanh nhập khẩu; rang và đóng gói tại TP.HCM.",
+   "hanSuDung": "6 tháng kể từ ngày sản xuất",
+   "baoQuan": "Nơi khô ráo, thoáng mát, tránh nắng. Sau khi mở, đậy kín nắp/túi zip kèm gói hút ẩm, dùng trong 30 ngày.",
+   "huongDan": "Ăn trực tiếp như bữa phụ, rắc lên salad, sữa chua, yến mạch hoặc granola.",
+   "dinhDuong": {
+    "tren100g": {
+     "kcal": 580,
+     "protein": 30,
+     "beo": 47,
+     "carb": 15,
+     "xo": 6,
+     "duong": 1.4
+    },
+    "khauPhan": {
+     "g": 30,
+     "moTa": "2 muỗng canh (30g)"
+    }
+   },
+   "nguonSoLieu": "Tính theo hệ số Atwater, đối chiếu USDA FoodData Central – Seeds, pumpkin and squash seed kernels, roasted, without salt added.",
+   "ton": 50,
+   "lo": {
+    "ma": "L261030-21",
+    "nsx": "2026-10-30",
+    "hsd": "2027-04-28"
+   },
+   "noiBat": false,
+   "moi": true,
+   "diUng": "Sản xuất tại cơ sở có chế biến hạt cây (hạnh nhân, hạt điều, óc chó), đậu phộng, vừng.",
+   "soCongBo": "TCB-NG-024/2026/NG",
+   "ngayLenKe": "2026-11-25"
   }
  ],
  "combo": [

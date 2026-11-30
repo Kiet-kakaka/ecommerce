@@ -35,9 +35,6 @@
 .tdee-nudge { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; padding: 18px 20px; border-radius: 18px; border: 2px solid var(--ng-forest); background: var(--ng-lime-soft); box-shadow: var(--ng-shadow-hard); }
 .tdee-nudge strong { color: var(--ng-forest); font-size: var(--ng-fs-lg); display: block; }
 
-/* Trang danh sách sản phẩm dùng toàn bộ chiều ngang màn hình (giữ lề 2 bên),
-   lưới tự thêm cột khi màn hình rộng thay vì cố định 4 cột trong khung 1200px */
-body[data-page="products"] .page-main > .container { max-width: none; }
-@media (min-width: 1024px) {
-  body[data-page="products"] .shop__main .grid-4 { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-}
+/* Trang danh sách sản phẩm rộng hơn khung chung (tối đa 1440px) nhưng giữ tối đa 4 cột:
+   24 sản phẩm chia hết cho 2 / 3 / 4 cột nên điện thoại, máy tính bảng, máy tính đều đủ hàng */
+body[data-page="products"] .page-main > .container { max-width: 1440px; }

@@ -739,6 +739,34 @@
       for (const s of duPhong || []) { if (kq.length % boi === 0) break; if (!co.has(s.ma)) { co.add(s.ma); kq.push(s); } }
       return kq.length % boi === 0 || kq.length < boi ? kq : kq.slice(0, kq.length - (kq.length % boi));
     },
+    // Hàng cuối của lưới bị lẻ → thêm 1 ô gợi ý kéo dài cho đủ hàng. Tự tính lại khi số cột đổi (xoay màn hình, co giãn cửa sổ).
+    lapHang(luoi, taoO) {
+      if (!luoi) return;
+      const ve = () => {
+        luoi.querySelectorAll(':scope > .o-lap').forEach((x) => x.remove());
+        const g = getComputedStyle(luoi);
+        if (g.display !== 'grid' || g.gridAutoFlow.includes('column')) return;
+        const cot = g.gridTemplateColumns.split(' ').filter(Boolean).length;
+        const the = [...luoi.children].filter((c) => !c.classList.contains('empty') && getComputedStyle(c).display !== 'none');
+        const du = the.length % cot;
+        if (cot < 2 || !the.length || !du) return;
+        const rong = cot - du; const o = document.createElement('div');
+        o.className = 'o-lap' + (rong > 1 ? ' o-lap--rong' : ''); o.style.gridColumn = 'span ' + rong; o.innerHTML = taoO(rong);
+        luoi.appendChild(o);
+      };
+      luoi._veLap = ve; ve();
+      if (!luoi._lap && window.ResizeObserver) {
+        let truoc = '';
+        luoi._lap = new ResizeObserver(() => { const k = getComputedStyle(luoi).gridTemplateColumns; if (k !== truoc) { truoc = k; luoi._veLap(); } });
+        luoi._lap.observe(luoi);
+      }
+    },
+    // Nội dung ô gợi ý dùng chung: tiêu đề, mô tả, các nút; ô rộng (≥ 2 cột) có thêm ảnh
+    oGoiY(rong, { nhan, tieuDe, moTa, nut, anhKey }) {
+      return '<div class="o-lap__txt"><span class="badge badge--forest">' + esc(nhan) + '</span><strong>' + esc(tieuDe) + '</strong><p>' + esc(moTa) + '</p><div class="o-lap__btns">' +
+        nut.map((n, i) => '<a class="btn btn--sm' + (i === 0 ? ' btn--primary' : '') + '" href="' + n[1] + '"' + (/^https?:/.test(n[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(n[0]) + '</a>').join('') + '</div></div>' +
+        (rong > 1 && anhKey ? '<img class="o-lap__img" src="' + anh(anhKey) + '" alt="" loading="lazy" width="320" height="320">' : '');
+    },
     trangThaiDon(d) { return '<span class="badge badge--' + TT_MAU[d.trangThai] + '">' + esc(TT[d.trangThai]) + '</span>'; }
   };
 

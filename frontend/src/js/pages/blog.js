@@ -8,6 +8,7 @@
   const ve = () => {
     $('[data-chu-de]').innerHTML = chuDe.map((c) => '<button class="chip' + (c === chon ? ' is-active' : '') + '" type="button" role="tab" aria-selected="' + (c === chon) + '" data-cd="' + esc(c) + '">' + esc(c) + '</button>').join('');
     $('[data-ds-bai]').innerHTML = ds.filter((x) => chon === 'Tất cả' || x.chuDe === chon).map(NG.ui.theBaiViet).join('');
+    NG.ui.lapHang($('[data-ds-bai]'), (rong) => NG.ui.oGoiY(rong, { nhan: 'Fanpage NutriGreen', tieuDe: 'Đọc thêm mẹo dinh dưỡng mỗi tuần', moTa: 'Bài mới, mã ưu đãi và mini game được đăng trước trên Fanpage NutriGreen Vietnam.', nut: [['Theo dõi Fanpage', 'https://www.facebook.com/profile.php?id=61595506027121'], ['Tính TDEE', 'tdee.html']], anhKey: 'granola-it-duong' }));
   };
   document.addEventListener('click', (e) => { const c = e.target.closest('[data-cd]'); if (c) { chon = c.dataset.cd; ve(); } });
   ve();

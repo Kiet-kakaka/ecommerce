@@ -100,6 +100,7 @@
     $('[data-so-kq]').textContent = ds.length; $('[data-dem-kq]').textContent = ds.length;
     $('[data-ket-qua]').innerHTML = st.kieu === 'luoi' ? ds.map((s) => NG.ui.the(s, d, { theo: st.theo })).join('') : '';
     $('[data-ket-qua]').hidden = st.kieu !== 'luoi';
+    if (st.kieu === 'luoi' && ds.length) NG.ui.lapHang($('[data-ket-qua]'), (rong) => NG.ui.oGoiY(rong, { nhan: 'Gợi ý cho bạn', tieuDe: 'Chưa chọn được món ưng ý?', moTa: 'Tính TDEE 30 giây để biết mỗi ngày cần bao nhiêu kcal và nhận combo 7 ngày đúng mục tiêu.', nut: [['Tính TDEE', 'tdee.html'], ['Xem combo theo calo', 'products.html?danhmuc=combo']], anhKey: 'combo-1500' }));
     $('[data-bang]').hidden = st.kieu !== 'bang'; if (st.kieu === 'bang') $('[data-bang]').innerHTML = bang(ds);
     $('[data-trong]').hidden = ds.length > 0;
     // đếm số kết quả cho từng lựa chọn
