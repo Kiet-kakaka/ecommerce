@@ -157,7 +157,7 @@ INSERT INTO item_goal (item_id, goal_id) VALUES
 (23, 3),
 (24, 3);
 
--- item_image: 80 dòng
+-- item_image: 84 dòng
 INSERT INTO item_image (image_id, item_id, image_type, image_url) VALUES
 (1, 1, 'Nguyên liệu', 'images/products/hat-mix-5-loai-2.webp'),
 (2, 1, 'Cận cảnh', 'images/products/hat-mix-5-loai-3.webp'),
@@ -238,7 +238,11 @@ INSERT INTO item_image (image_id, item_id, image_type, image_url) VALUES
 (77, 20, 'Nguyên liệu', 'images/products/gao-lut-huyet-rong-2.webp'),
 (78, 20, 'Cận cảnh', 'images/products/gao-lut-huyet-rong-3.webp'),
 (79, 20, 'Cách dùng', 'images/products/gao-lut-huyet-rong-4.webp'),
-(80, 20, 'Mặt sau', 'images/products/gao-lut-huyet-rong-5.webp');
+(80, 20, 'Mặt sau', 'images/products/gao-lut-huyet-rong-5.webp'),
+(81, 24, 'Nguyên liệu', 'images/products/hat-bi-xanh-rang-moc-2.webp'),
+(82, 24, 'Cận cảnh', 'images/products/hat-bi-xanh-rang-moc-3.webp'),
+(83, 24, 'Cách dùng', 'images/products/hat-bi-xanh-rang-moc-4.webp'),
+(84, 24, 'Mặt sau', 'images/products/hat-bi-xanh-rang-moc-5.webp');
 
 -- province: 34 dòng
 INSERT INTO province (province_id, name, region) VALUES

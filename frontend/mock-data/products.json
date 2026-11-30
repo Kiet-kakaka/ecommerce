@@ -1354,6 +1354,24 @@
    "moi": true,
    "diUng": "Sản xuất tại cơ sở có chế biến hạt cây (hạnh nhân, hạt điều, óc chó), đậu phộng, vừng.",
    "soCongBo": "TCB-NG-024/2026/NG",
+   "anhPhu": [
+    {
+     "loai": "Nguyên liệu",
+     "anh": "hat-bi-xanh-rang-moc-2"
+    },
+    {
+     "loai": "Cận cảnh",
+     "anh": "hat-bi-xanh-rang-moc-3"
+    },
+    {
+     "loai": "Cách dùng",
+     "anh": "hat-bi-xanh-rang-moc-4"
+    },
+    {
+     "loai": "Mặt sau",
+     "anh": "hat-bi-xanh-rang-moc-5"
+    }
+   ],
    "ngayLenKe": "2026-11-25"
   }
  ],
